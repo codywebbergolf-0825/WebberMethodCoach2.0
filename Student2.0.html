@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Webber Method - Student App</title>
+  <style>
+    :root { --green:#0d5c33; --dark:#0a2e1a; --light:#f4faf6; }
+    *{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+    body{margin:0;background:linear-gradient(160deg,var(--dark),#0f4327 35%,var(--light) 35%);min-height:100vh;line-height:1.4}
+    .hero{color:#fff;padding:1rem 1rem .4rem}
+    .hero h1{margin:.2rem 0;font-size:clamp(1.3rem,4.8vw,2rem)}
+    .hero p{margin:.1rem 0 .5rem}
+    main{padding:0 1rem 1.2rem}
+    .card{background:#fff;border:1px solid #d6e8dc;border-radius:12px;padding:.9rem;margin:.75rem 0}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:.7rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:.7rem}
+    label{display:flex;flex-direction:column;gap:.25rem}
+    input,select,textarea,button{padding:.7rem;border:1px solid #b8d2c0;border-radius:10px;font-size:16px}
+    button{background:var(--green);color:#fff;border:0;cursor:pointer}
+    .muted{color:#466}
+    .nav{display:flex;gap:.45rem;flex-wrap:wrap;padding:0 1rem .5rem}
+    .nav button{background:#d9ecdf;color:#133;padding:.5rem .75rem;border-radius:999px}
+    .nav button.active{background:var(--green);color:#fff}
+    .page{display:none}
+    .page.active{display:block}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+    .metric{background:var(--green);color:#fff;border-radius:10px;padding:.7rem}
+    .metric h4,.metric p{margin:0}
+    .metric h4{font-size:.82rem;opacity:.9}
+    .metric p{font-size:1.1rem;font-weight:700;margin-top:.2rem}
+    .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem}
+    .summary-pill{background:#ecf7f0;border:1px solid #cde4d4;border-radius:10px;padding:.6rem}
+    .summary-pill h4,.summary-pill p{margin:0}
+    .summary-pill p{margin-top:.2rem;font-weight:700}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.7rem}
+    .chart-box{background:#fff;border:1px solid #d6e8dc;border-radius:12px;padding:.7rem}
+    .chart-box svg{width:100%;height:220px;display:block}
+    .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+    table{width:100%;min-width:560px;border-collapse:collapse;font-size:.9rem}
+    th,td{border-bottom:1px solid #e6efe9;padding:.45rem;text-align:left}
+    .auth-wrap{max-width:820px;margin:0 auto}
+    .auth-switch{display:flex;gap:.5rem;margin-top:.5rem}
+    .text-link{background:none;border:0;color:var(--green);padding:0;font-weight:600;text-align:left}
+    .reset-box{display:none;margin-top:.8rem;padding:.8rem;border:1px solid #d6e8dc;border-radius:10px;background:#f8fcf9}
+    @media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+    @media (max-width:600px){button{width:100%;min-height:44px}.auth-switch{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>⛳ The Webber Method — Student App</h1>
+    <p>Develop the golfer, not just the golf swing.</p>
+  </header>
+
+  <main>
+    <section class="card auth-wrap" id="authCard">
+      <h2>Student Login</h2>
+      <p class="muted">Enter your email + password to access all student pages.</p>
+      <div class="grid2">
+        <label>Email <input id="email" type="email" /></label>
+        <label>Password <input id="password" type="password" /></label>
+      </div>
+      <div class="auth-switch">
+        <button id="login">Login</button>
+        <button id="showCreate" type="button">Need an account?</button>
+      </div>
+      <div id="createAccountBox" style="display:none;margin-top:.7rem">
+        <p class="muted">Create account with the same email your coach added.</p>
+        <button id="signup">Create Account</button>
+      </div>
+      <button id="showReset" class="text-link" type="button">Forgot password?</button>
+      <div id="resetPasswordBox" class="reset-box">
+        <p class="muted">Reset your password using your student email.</p>
+        <div class="grid2">
+          <label>New Password <input id="newPassword" type="password" /></label>
+          <label>Confirm New Password <input id="confirmPassword" type="password" /></label>
+        </div>
+        <button id="resetPassword" type="button">Reset Password</button>
+      </div>
+    </section>
+
+    <section id="studentArea" style="display:none">
+      <nav class="nav">
+        <button data-page="clubhouse" class="active">ClubHouse</button>
+        <button data-page="performance">Performance Path</button>
+        <button data-page="track-round">Track Round</button>
+        <button data-page="round-summary">Round Summary</button>
+        <button data-page="log-practice">Log Practice</button>
+        <button data-page="practice-summary">Practice Summary</button>
+        <button data-page="trackman">Trackman Performance</button>
+        <button data-page="trackman-summary">Trackman Summary</button>
+      </nav>
+
+      <section class="page active" id="clubhouse-page">
+        <div class="card">
+          <h3>ClubHouse</h3>
+          <p><strong>Welcome:</strong> <span id="studentName"></span></p>
+          <p><strong>Coach Goal:</strong> <span id="coachGoal"></span></p>
+          <p><strong>Trackman Goal:</strong> <span id="trackmanGoal"></span></p>
+          <p><strong>Recommended Program:</strong> <span id="recommendedProgram"></span></p>
+          <p><strong>Trackman Variance:</strong> Smash ±<span id="vSmash"></span>, Path ±<span id="vPath"></span>, Face-to-Path ±<span id="vF2P"></span>, Attack ±<span id="vAttack"></span></p>
+        </div>
+        <div class="metrics" id="homeMetrics"></div>
+      </section>
+
+      <section class="page" id="performance-page"><div class="card"><h3>Performance Path</h3><div id="programPanel"></div></div></section>
+
+      <section class="page" id="track-round-page">
+        <div class="card"><h3>Track Round</h3>
+          <div class="grid3">
+            <label>Date <input id="rDate" type="date" /></label>
+            <label>Course <input id="rCourse" /></label>
+            <label>Holes <select id="rHoles"><option>9</option><option selected>18</option></select></label>
+            <label>Par <input id="rPar" type="number" value="72" /></label>
+            <label>Score <input id="rScore" type="number" /></label>
+            <label>Fairways Hit <input id="rFwHit" type="number" value="7" /></label>
+            <label>Fairway Opps <input id="rFwOpps" type="number" value="14" /></label>
+            <label>GIR <input id="rGir" type="number" value="8" /></label>
+            <label>Putts <input id="rPutts" type="number" value="34" /></label>
+          </div>
+          <button id="saveRound">Save Round</button>
+        </div>
+      </section>
+
+      <section class="page" id="round-summary-page"><div class="card"><h3>Round Summary</h3><div id="roundSummary"></div></div></section>
+
+      <section class="page" id="log-practice-page">
+        <div class="card"><h3>Log Practice</h3>
+          <div class="grid3">
+            <label>Date <input id="pDate" type="date" /></label>
+            <label>Tee Shot (min) <input id="pTee" type="number" value="20" /></label>
+            <label>Approach (min) <input id="pApproach" type="number" value="20" /></label>
+            <label>Short Game (min) <input id="pShort" type="number" value="20" /></label>
+            <label>Course Mgmt (min) <input id="pCourse" type="number" value="15" /></label>
+            <label>Putting (min) <input id="pPutting" type="number" value="20" /></label>
+            <label>Warm-Up Completed? <select id="pCompleted"><option>No</option><option>Yes</option></select></label>
+          </div>
+          <label>Notes <textarea id="pNotes"></textarea></label>
+          <button id="savePractice">Save Practice</button>
+        </div>
+      </section>
+
+      <section class="page" id="practice-summary-page"><div class="card"><h3>Practice Summary</h3><div id="practiceSummary"></div></div></section>
+
+      <section class="page" id="trackman-page">
+        <div class="card"><h3>Trackman Performance</h3>
+          <div class="grid3">
+            <label>Date <input id="tDate" type="date" /></label>
+            <label>Club Speed <input id="tClubSpeed" type="number" step="0.1" value="95" /></label>
+            <label>Club Path <input id="tPath" type="number" step="0.1" value="0" /></label>
+            <label>Face-to-Path <input id="tF2P" type="number" step="0.1" value="0" /></label>
+            <label>Attack Angle <input id="tAttack" type="number" step="0.1" value="-1" /></label>
+            <label>Handedness <select id="tHanded"><option>RH</option><option>LH</option></select></label>
+          </div>
+          <button id="saveTrackman">Save Trackman</button>
+          <p id="trackmanFeedback" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="page" id="trackman-summary-page"><div class="card"><h3>Trackman Summary</h3><div id="trackmanSummary"></div></div></section>
+    </section>
+  </main>
+
+<script>
+const PROGRAMS={"Break 100 Program":["Tee shot start-line control","Approach contact priority","Short-game ladder work","Eliminate penalty strokes"],"Break 90 Program":["Driver dispersion windows","Approach proximity 100-150","Wedge matrix","3-putt prevention"],"Break 80 Program":["Shot-shape ownership","Approach proximity 125-175","Inside-10ft pressure putting","Expected-value decision drills"],"Break 70 Program":["Elite benchmarking","Pin strategy and spin windows","Random-lie scrambling","Tournament routines"]};
+const students=()=>JSON.parse(localStorage.getItem('wm_students')||'[]');
+const users=()=>JSON.parse(localStorage.getItem('wm_users')||'[]');
+const setUsers=(u)=>localStorage.setItem('wm_users',JSON.stringify(u));
+const getData=(email)=>JSON.parse(localStorage.getItem(`wm_student_data_${email}`)||'{"rounds":[],"practice":[],"trackman":[]}');
+const setData=(email,d)=>localStorage.setItem(`wm_student_data_${email}`,JSON.stringify(d));
+let currentEmail='';
+let db={rounds:[],practice:[],trackman:[]};
+
+const pageMap={clubhouse:'clubhouse-page',performance:'performance-page','track-round':'track-round-page','round-summary':'round-summary-page','log-practice':'log-practice-page','practice-summary':'practice-summary-page',trackman:'trackman-page','trackman-summary':'trackman-summary-page'};
+document.querySelectorAll('.nav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(pageMap[btn.dataset.page]).classList.add('active');
+});
+
+function avg(arr){return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;}
+function rec(avg10){if(avg10==null||Number.isNaN(avg10))return 'Break 100 Program';if(avg10>=100)return 'Break 100 Program';if(avg10>=90)return 'Break 90 Program';if(avg10>=80)return 'Break 80 Program';return 'Break 70 Program';}
+function displayScores(rounds){const sorted=[...rounds].sort((a,b)=>String(a.date).localeCompare(String(b.date)));const out=[];for(let i=0;i<sorted.length;i++){const r=sorted[i];if(+r.holes===18) out.push(+r.score); else if(+r.holes===9&&sorted[i+1]&&+sorted[i+1].holes===9){out.push(+r.score + +sorted[i+1].score);i++;}}return out;}
+function shotFeedback(path,f2p,handed){const fa=path+f2p;const st=fa>1?'Starts Right':fa<-1?'Starts Left':'Starts On Line';let curve='Straight';if(f2p>1) curve=handed==='LH'?(f2p>3?'Hook':'Draw'):(f2p>3?'Slice':'Fade');else if(f2p<-1) curve=handed==='LH'?(f2p<-3?'Slice':'Fade'):(f2p<-3?'Hook':'Draw');return `${st} • ${curve}`;}
+function lineSvg(vals,color,label){const width=700,height=220,p={l:34,r:10,t:10,b:26};const min=Math.min(...vals),max=Math.max(...vals);const x=(i)=>p.l+(i/(vals.length-1||1))*(width-p.l-p.r);const y=(v)=>{if(max===min)return (height-p.b+p.t)/2;return p.t+((max-v)/(max-min))*(height-p.t-p.b)};const pts=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');return `<svg viewBox='0 0 ${width} ${height}' role='img' aria-label='${label} chart'><polyline points='${pts}' fill='none' stroke='${color}' stroke-width='3'/><text x='${width/2}' y='${height-6}' text-anchor='middle' fill='#345'>${label}</text></svg>`}
+
+function renderHome(){
+  const s=students().find(x=>x.email===currentEmail); if(!s) return;
+  const p=s.profile||{};
+  studentName.textContent=s.name; coachGoal.textContent=p.coachGoal||'No coach goal yet'; trackmanGoal.textContent=p.trackmanGoal||'No trackman goal yet';
+  vSmash.textContent=p.variance?.smash??0.06; vPath.textContent=p.variance?.path??2; vF2P.textContent=p.variance?.f2p??2; vAttack.textContent=p.variance?.attack??2;
+  const ds=displayScores(db.rounds); const avgScore=avg(ds); const avg10=ds.length>=10?avg(ds.slice(-10)):null; const program=p.program||rec(avg10);
+  recommendedProgram.textContent=program;
+  const handicap=avg10==null?null:Math.round((Math.max(-10,Math.min(35,avg10-72)))*10)/10;
+  homeMetrics.innerHTML=[["Avg Score",avgScore?avgScore.toFixed(1):'—'],["10-Round Avg",avg10?avg10.toFixed(1):'Need 10'],["Current Handicap",handicap??'—'],["Rounds Logged",db.rounds.length],["Practice Sessions",db.practice.length],["Trackman Entries",db.trackman.length]].map(([k,v])=>`<div class='metric'><h4>${k}</h4><p>${v}</p></div>`).join('');
+}
+
+function renderProgram(){
+  const s=students().find(x=>x.email===currentEmail); if(!s) return;
+  const program=s.profile?.program || rec(avg(displayScores(db.rounds).slice(-10)));
+  programPanel.innerHTML=`<p><strong>Current Program:</strong> ${program}</p><ul>${(PROGRAMS[program]||[]).map(i=>`<li>${i}</li>`).join('')}</ul>`;
+}
+
+function renderRoundSummary(){
+  const ds=displayScores(db.rounds), avgAll=avg(ds), avg5=ds.length>=5?avg(ds.slice(-5)):null, avg10=ds.length>=10?avg(ds.slice(-10)):null;
+  const handicap=avg10==null?null:Math.round((Math.max(-10,Math.min(35,avg10-72)))*10)/10;
+  const vals=db.rounds.map(r=>+r.score).filter(v=>!Number.isNaN(v));
+  const chart=vals.length>=2?lineSvg(vals,'#0d5c33','Score Progression'):'<p>Add at least 2 rounds to view chart.</p>';
+  const rows=[...db.rounds].reverse().map((r,i)=>`<tr><td>${i+1}</td><td>${r.date||''}</td><td>${r.course||''}</td><td>${r.holes||''}</td><td>${r.score??''}</td><td>${r.par??''}</td></tr>`).join('')||'<tr><td colspan="6">No rounds yet.</td></tr>';
+  roundSummary.innerHTML=`<div class='summary-grid'><div class='summary-pill'><h4>Average Score</h4><p>${avgAll?.toFixed(2)??'—'}</p></div><div class='summary-pill'><h4>Last 5 Avg</h4><p>${avg5?.toFixed(2)??'—'}</p></div><div class='summary-pill'><h4>Last 10 Avg</h4><p>${avg10?.toFixed(2)??'—'}</p></div><div class='summary-pill'><h4>Recommended Program</h4><p>${rec(avg10)}</p></div><div class='summary-pill'><h4>Handicap Proxy</h4><p>${handicap??'—'}</p></div></div><div class='chart-grid'><div class='chart-box'>${chart}</div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Date</th><th>Course</th><th>Holes</th><th>Score</th><th>Par</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPracticeSummary(){
+  const total=db.practice.reduce((a,p)=>a+(+p.totalPoints||0),0); const avgApproach=avg(db.practice.map(p=>+p.approach).filter(n=>n>0));
+  const vals=db.practice.map(p=>+p.totalPoints).filter(v=>!Number.isNaN(v));
+  const chart=vals.length>=2?lineSvg(vals,'#2f7d58','Practice Points Trend'):'<p>Add at least 2 sessions to view chart.</p>';
+  const rows=[...db.practice].reverse().map((p,i)=>`<tr><td>${i+1}</td><td>${p.date||''}</td><td>${p.totalPoints??0}</td><td>${p.tee||0}/${p.approach||0}/${p.shortGame||0}/${p.courseMgmt||0}/${p.putting||0}</td></tr>`).join('')||'<tr><td colspan="4">No practice yet.</td></tr>';
+  practiceSummary.innerHTML=`<div class='summary-grid'><div class='summary-pill'><h4>Total Practice Points</h4><p>${total}</p></div><div class='summary-pill'><h4>Sessions</h4><p>${db.practice.length}</p></div><div class='summary-pill'><h4>Average Approach Minutes</h4><p>${avgApproach?.toFixed(1)??'—'}</p></div></div><div class='chart-grid'><div class='chart-box'>${chart}</div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Date</th><th>Total Points</th><th>Minutes (T/A/S/C/P)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function rolling(arr,n=10){return arr.map((_,i)=>i+1<n?null:avg(arr.slice(i-n+1,i+1)));}
+function renderTrackmanSummary(){
+  const c=db.trackman.map(t=>+t.clubSpeed), p=db.trackman.map(t=>+t.path), f=db.trackman.map(t=>+t.faceToPath), a=db.trackman.map(t=>+t.attack);
+  const chart=(c.length>=2)?`<div class='chart-grid'><div class='chart-box'>${lineSvg(c,'#0d5c33','Club Speed')}</div><div class='chart-box'>${lineSvg(p,'#2e7d58','Club Path')}</div><div class='chart-box'>${lineSvg(f,'#4e9f70','Face-to-Path')}</div><div class='chart-box'>${lineSvg(a,'#78b78e','Attack')}</div></div>`:'<p>Add at least 2 entries to view charts.</p>';
+  const rc=rolling(c), rp=rolling(p), rf=rolling(f), ra=rolling(a);
+  const rows=[...db.trackman].reverse().map((t,i)=>{const j=db.trackman.length-1-i; return `<tr><td>${i+1}</td><td>${t.date||''}</td><td>${t.clubSpeed??''}</td><td>${t.path??''}</td><td>${t.faceToPath??''}</td><td>${t.attack??''}</td><td>${rc[j]?.toFixed(2)??''}</td><td>${rp[j]?.toFixed(2)??''}</td><td>${rf[j]?.toFixed(2)??''}</td><td>${ra[j]?.toFixed(2)??''}</td><td>${t.feedback||''}</td></tr>`}).join('')||'<tr><td colspan="11">No trackman data yet.</td></tr>';
+  trackmanSummary.innerHTML=`${chart}<div class='table-wrap'><table><thead><tr><th>#</th><th>Date</th><th>Club Speed</th><th>Path</th><th>F2P</th><th>Attack</th><th>CS Roll10</th><th>Path Roll10</th><th>F2P Roll10</th><th>Attack Roll10</th><th>Feedback</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderAll(){renderHome();renderProgram();renderRoundSummary();renderPracticeSummary();renderTrackmanSummary();}
+function loadStudent(){db=getData(currentEmail); studentArea.style.display='block'; authCard.style.display='none'; renderAll();}
+
+showCreate.onclick=()=>{createAccountBox.style.display=createAccountBox.style.display==='none'?'block':'none';};
+showReset.onclick=()=>{resetPasswordBox.style.display=resetPasswordBox.style.display==='none'||!resetPasswordBox.style.display?'block':'none';};
+signup.onclick=()=>{const em=email.value.trim().toLowerCase(), pw=password.value; if(!em||!pw) return alert('Enter email and password'); if(!students().some(s=>s.email===em)) return alert('Email not found in coach student list. Ask coach to add you first.'); const u=users(); if(u.some(x=>x.email===em)) return alert('Account already exists. Please login.'); u.push({email:em,password:pw}); setUsers(u); if(!localStorage.getItem(`wm_student_data_${em}`)) setData(em,{rounds:[],practice:[],trackman:[]}); alert('Account created. You can now login.');};
+resetPassword.onclick=()=>{const em=email.value.trim().toLowerCase(), np=newPassword.value, cp=confirmPassword.value; if(!em) return alert('Enter your student email first.'); if(!students().some(s=>s.email===em)) return alert('Email not found in coach student list.'); if(!np||!cp) return alert('Enter and confirm your new password.'); if(np!==cp) return alert('Passwords do not match.'); const u=users(); const idx=u.findIndex(x=>x.email===em); if(idx<0) return alert('No account found yet. Please use Create Account first.'); u[idx].password=np; setUsers(u); newPassword.value=''; confirmPassword.value=''; resetPasswordBox.style.display='none'; alert('Password reset. You can now login with your new password.');};
+login.onclick=()=>{const em=email.value.trim().toLowerCase(), pw=password.value; const ok=users().find(u=>u.email===em&&u.password===pw); if(!ok) return alert('Invalid login.'); if(!students().some(s=>s.email===em)) return alert('Not an active student in coach app'); currentEmail=em; loadStudent();};
+
+saveRound.onclick=()=>{if(!currentEmail) return; db.rounds.push({date:rDate.value,course:rCourse.value,holes:Number(rHoles.value),par:Number(rPar.value),score:Number(rScore.value),fairwaysHit:Number(rFwHit.value),fairwayOpps:Number(rFwOpps.value),gir:Number(rGir.value),putts:Number(rPutts.value)}); setData(currentEmail,db); renderAll(); alert('Round saved.');};
+savePractice.onclick=()=>{if(!currentEmail) return; const tee=Number(pTee.value),approach=Number(pApproach.value),shortGame=Number(pShort.value),courseMgmt=Number(pCourse.value),putting=Number(pPutting.value); const totalPoints=tee+approach+shortGame+courseMgmt+putting+(pCompleted.value==='Yes'?5:0); db.practice.push({date:pDate.value,tee,approach,shortGame,courseMgmt,putting,completed:pCompleted.value,notes:pNotes.value,totalPoints}); setData(currentEmail,db); renderAll(); alert('Practice saved.');};
+saveTrackman.onclick=()=>{if(!currentEmail) return; const path=Number(tPath.value), faceToPath=Number(tF2P.value), handed=tHanded.value; const feedback=shotFeedback(path,faceToPath,handed); db.trackman.push({date:tDate.value,clubSpeed:Number(tClubSpeed.value),path,faceToPath,attack:Number(tAttack.value),handed,feedback}); trackmanFeedback.textContent=feedback; setData(currentEmail,db); renderAll(); alert('Trackman saved.');};
+</script>
+</body>
+</html>
